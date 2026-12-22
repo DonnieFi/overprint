@@ -164,6 +164,10 @@ body {
   align-items: start;
 }
 
+.om-desk-grid:has(.om-print-pair-wrap) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .om-network-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
@@ -359,7 +363,7 @@ body {
   letter-spacing: 0.05em;
 }
 
-.om-met-tag {
+.om-lang-tag {
   font-size: min(2.1cqw, 11px);
   color: var(--op-muted);
   text-align: right;
@@ -413,8 +417,8 @@ body {
 }
 
 .om-emblem {
-  width: min(14cqw, 66px);
-  height: min(14cqw, 66px);
+  width: min(17cqw, 84px);
+  height: min(17cqw, 84px);
   flex-shrink: 0;
 }
 

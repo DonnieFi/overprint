@@ -13,13 +13,12 @@ function FrontFace(p: {
   face: CardFace;
   lang: CardLang;
   emblem: DemoContact["emblem"];
-  metWhere: string;
 }) {
   return (
     <div class="om-card-face om-front" lang={p.lang}>
       <div class="om-front-head">
         <span class="om-imprint">{p.face.organization}</span>
-        <span class="op-meta om-met-tag">{p.metWhere}</span>
+        <span class="op-meta om-lang-tag">{p.lang === "ja" ? "JP" : "EN"}</span>
       </div>
       <div class="om-front-body">
         <div class="om-person-block">
@@ -103,7 +102,6 @@ export function MeishiCard(p: {
                 face={activeFace()}
                 lang={effectiveLang()}
                 emblem={p.contact.emblem}
-                metWhere={p.contact.metWhere}
               />
             }
           >
@@ -286,22 +284,12 @@ export function PrintPair(p: {
       </div>
       <div class="om-print-cards">
         <div class="om-print-slot">
-          <FrontFace
-            face={p.contact.en}
-            lang="en"
-            emblem={p.contact.emblem}
-            metWhere={p.contact.metWhere}
-          />
+          <FrontFace face={p.contact.en} lang="en" emblem={p.contact.emblem} />
         </div>
         <Show when={p.contact.ja}>
           {(jaFace) => (
             <div class="om-print-slot">
-              <FrontFace
-                face={jaFace()}
-                lang="ja"
-                emblem={p.contact.emblem}
-                metWhere={p.contact.metWhere}
-              />
+              <FrontFace face={jaFace()} lang="ja" emblem={p.contact.emblem} />
             </div>
           )}
         </Show>

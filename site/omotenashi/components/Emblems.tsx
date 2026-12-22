@@ -1,262 +1,111 @@
-import { Match, Switch } from "solid-js";
+import { For, Match, Switch } from "solid-js";
 import type { EmblemKind } from "../data/contacts";
 
+// Eight miniature printer's marks. All colours follow the active theme.
 export function Emblem(p: { kind: EmblemKind }) {
+  const sun = "var(--op-orange)";
+  const ink = "var(--op-ink)";
+  const paper = "var(--op-panel)";
   return (
-    <svg class="om-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <svg
+      class="om-emblem"
+      viewBox="0 0 80 80"
+      fill="none"
+      aria-hidden="true"
+      stroke={ink}
+      stroke-width="1.25"
+      stroke-linejoin="round"
+    >
       <Switch>
         <Match when={p.kind === "grid"}>
-          <rect
-            x="6"
-            y="6"
-            width="52"
-            height="52"
-            stroke="var(--op-edge)"
-            stroke-width="1.2"
+          <circle cx="52" cy="24" r="15" fill={sun} stroke="none" />
+          <path d="M12 8V72M68 8V72M5 55H75M17 61H63M26 67H54" />
+          <path d="M6 55 32 24 56 55Z" fill={ink} />
+          <path
+            d="M32 24 21 37 29 34 33 39 35 34 43 38Z"
+            fill={paper}
+            stroke="none"
           />
-          <line
-            x1="24"
-            y1="6"
-            x2="24"
-            y2="58"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <line
-            x1="6"
-            y1="38"
-            x2="58"
-            y2="38"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <rect
-            x="30"
-            y="14"
-            width="20"
-            height="16"
-            fill="var(--op-well)"
-            stroke="var(--op-ink)"
-            stroke-width="1.2"
-          />
-          <circle cx="15" cy="48" r="4.5" fill="var(--op-orange)" />
+          <path d="M36 55 54 38 75 55Z" fill={paper} />
+          <path d="M46 55 54 47 64 55" />
         </Match>
         <Match when={p.kind === "arch"}>
-          <rect
-            x="8"
-            y="8"
-            width="48"
-            height="48"
-            stroke="var(--op-edge)"
-            stroke-width="1.2"
-          />
-          <path
-            d="M18 56V32a14 14 0 0 1 28 0v24"
-            stroke="var(--op-ink)"
-            stroke-width="1.4"
-          />
-          <line
-            x1="32"
-            y1="18"
-            x2="32"
-            y2="56"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <circle cx="32" cy="31" r="4" fill="var(--op-blue)" />
+          <For each={[0, 5, 10, 15]}>
+            {(i) => (
+              <path
+                d={`M${10 + i} 70V38a${30 - i} ${30 - i} 0 0 1 ${60 - i * 2} 0v32`}
+              />
+            )}
+          </For>
+          <circle cx="40" cy="44" r="9" fill={sun} stroke="none" />
+          <path d="M5 70H75M25 59H55M25 64H55" />
         </Match>
         <Match when={p.kind === "compass"}>
-          <circle
-            cx="32"
-            cy="32"
-            r="24"
-            stroke="var(--op-edge)"
-            stroke-width="1.2"
-          />
-          <line
-            x1="32"
-            y1="4"
-            x2="32"
-            y2="60"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <line
-            x1="4"
-            y1="32"
-            x2="60"
-            y2="32"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <polygon
-            points="32,14 40,32 32,50 24,32"
-            stroke="var(--op-ink)"
-            stroke-width="1.3"
-            fill="var(--op-well)"
-          />
-          <circle cx="32" cy="32" r="3" fill="var(--op-orange)" />
+          <circle cx="40" cy="40" r="29" />
+          <For each={[0, 45, 90, 135]}>
+            {(a) => (
+              <path transform={`rotate(${a} 40 40)`} d="M40 4V16M40 64V76" />
+            )}
+          </For>
+          <path d="M60 14 47 47 20 66 33 33Z" fill={paper} />
+          <path d="M60 14 47 47 33 33Z" fill={sun} />
+          <circle cx="40" cy="40" r="3" fill={ink} />
         </Match>
         <Match when={p.kind === "wave"}>
-          <rect
-            x="6"
-            y="10"
-            width="52"
-            height="44"
-            stroke="var(--op-edge)"
-            stroke-width="1.2"
-          />
-          <path
-            d="M10 24c6-6 12-6 18 0s12 6 18 0 8-4 8-4"
-            stroke="var(--op-ink)"
-            stroke-width="1.4"
-          />
-          <path
-            d="M10 34c6-6 12-6 18 0s12 6 18 0 8-4 8-4"
-            stroke="var(--op-green)"
-            stroke-width="1.4"
-          />
-          <path
-            d="M10 44c6-6 12-6 18 0s12 6 18 0 8-4 8-4"
-            stroke="var(--op-muted)"
-            stroke-width="1.1"
-          />
+          <circle cx="46" cy="27" r="18" stroke="none" fill={sun} />
+          <For each={[0, 6, 12, 18, 24]}>
+            {(y) => (
+              <path
+                d="M5 39Q22 21 40 39T75 39"
+                transform={`translate(0 ${y})`}
+              />
+            )}
+          </For>
         </Match>
         <Match when={p.kind === "fold"}>
-          <polygon
-            points="10,10 54,10 54,54 10,54"
-            stroke="var(--op-edge)"
-            stroke-width="1.2"
-          />
-          <line
-            x1="10"
-            y1="10"
-            x2="54"
-            y2="54"
-            stroke="var(--op-ink)"
-            stroke-width="1.3"
-          />
-          <polyline
-            points="32,10 54,10 54,32"
-            stroke="var(--op-lilac)"
-            stroke-width="2"
-          />
-          <rect
-            x="16"
-            y="34"
-            width="12"
-            height="12"
-            fill="var(--op-yellow)"
-            stroke="var(--op-ink)"
-            stroke-width="1"
-          />
+          <circle cx="52" cy="24" r="16" fill={sun} stroke="none" />
+          <path d="M5 30 16 21 34 42 72 31 43 56 28 50 16 28Z" fill={paper} />
+          <path d="M16 21 28 50 34 42Z" fill={ink} />
+          <path d="M28 50 24 9 43 56Z" fill={paper} />
+          <path d="M24 9 35 47 43 56 33 71 35 47M43 56 72 31" />
+          <path d="M43 56 72 31 51 55Z" fill={ink} />
         </Match>
         <Match when={p.kind === "seal"}>
-          <rect
-            x="8"
-            y="8"
-            width="48"
-            height="48"
-            stroke="var(--op-ink)"
-            stroke-width="1.4"
-          />
-          <rect
-            x="14"
-            y="14"
-            width="36"
-            height="36"
-            stroke="var(--op-edge)"
-            stroke-width="1"
-          />
-          <line
-            x1="32"
-            y1="14"
-            x2="32"
-            y2="50"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <circle cx="23" cy="32" r="4" fill="var(--op-orange)" />
-          <rect
-            x="37"
-            y="24"
-            width="8"
-            height="16"
-            fill="var(--op-well)"
-            stroke="var(--op-ink)"
-            stroke-width="1.1"
-          />
+          <circle cx="40" cy="40" r="34" />
+          <For each={[0, 60, 120, 180, 240, 300]}>
+            {(a) => (
+              <path
+                transform={`rotate(${a} 40 40)`}
+                d="M40 40Q22 24 40 10Q58 24 40 40Z"
+              />
+            )}
+          </For>
+          <circle cx="40" cy="40" r="7" fill={sun} stroke={paper} />
         </Match>
         <Match when={p.kind === "orbit"}>
-          <circle
-            cx="32"
-            cy="32"
-            r="23"
-            stroke="var(--op-edge)"
-            stroke-width="1.2"
+          <circle cx="40" cy="40" r="21" fill={ink} />
+          <circle cx="49" cy="32" r="15" fill={sun} stroke={paper} />
+          <ellipse
+            cx="40"
+            cy="40"
+            rx="38"
+            ry="12"
+            transform="rotate(-32 40 40)"
           />
-          <circle
-            cx="32"
-            cy="32"
-            r="13"
-            stroke="var(--op-ink)"
-            stroke-width="1.2"
-            stroke-dasharray="3 3"
-          />
-          <circle cx="32" cy="32" r="4.5" fill="var(--op-blue)" />
-          <circle cx="51" cy="20" r="3" fill="var(--op-orange)" />
+          <path d="M21 50Q24 63 60 40" stroke={paper} />
+          <circle cx="12" cy="47" r="3.5" fill={ink} />
         </Match>
         <Match when={p.kind === "lattice"}>
-          <rect
-            x="8"
-            y="8"
-            width="48"
-            height="48"
-            stroke="var(--op-edge)"
-            stroke-width="1.2"
-          />
-          <line
-            x1="8"
-            y1="24"
-            x2="56"
-            y2="24"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <line
-            x1="8"
-            y1="40"
-            x2="56"
-            y2="40"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <line
-            x1="24"
-            y1="8"
-            x2="24"
-            y2="56"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <line
-            x1="40"
-            y1="8"
-            x2="40"
-            y2="56"
-            stroke="var(--op-rule)"
-            stroke-width="1"
-          />
-          <rect
-            x="24"
-            y="24"
-            width="16"
-            height="16"
-            fill="var(--op-well)"
-            stroke="var(--op-ink)"
-            stroke-width="1.2"
-          />
-          <circle cx="48" cy="16" r="3" fill="var(--op-green)" />
+          <path d="M40 4 76 40 40 76 4 40Z" />
+          <circle cx="40" cy="40" r="15" fill={sun} stroke="none" />
+          <For each={[0, 90, 180, 270]}>
+            {(a) => (
+              <path
+                transform={`rotate(${a} 40 40)`}
+                d="M16 28H52V64M22 22H58V58M28 16H64V52"
+              />
+            )}
+          </For>
         </Match>
       </Switch>
     </svg>

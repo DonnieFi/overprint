@@ -9,6 +9,7 @@ import {
   Select,
   Stack,
 } from "../../../src/solid";
+import { CIRCLES } from "../data/contacts";
 import type {
   Circle,
   DemoContact,
@@ -16,12 +17,7 @@ import type {
   MeetStatus,
 } from "../data/contacts";
 
-const CIRCLE_OPTIONS = [
-  { value: "Print", label: "Print" },
-  { value: "Design", label: "Design" },
-  { value: "Art", label: "Art" },
-  { value: "Tools", label: "Tools" },
-];
+const CIRCLE_OPTIONS = CIRCLES.map((value) => ({ value, label: value }));
 
 const STATUS_OPTIONS = [
   { value: "Met in person", label: "Met in person" },

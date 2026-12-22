@@ -41,6 +41,7 @@ import {
   INTRODUCTION_EDGES,
   latestMeeting,
   meshMetrics,
+  type Circle,
   type DemoContact,
   type IntroductionEdge,
   type MeetingEntry,
@@ -51,7 +52,12 @@ import { ContactEditor } from "./ContactEditor";
 
 type DemoTheme = "overprint-washi" | Theme;
 type DemoView = "desk" | "directory" | "network";
-type MeshScope = "all" | "studio" | "makers";
+const meshGroups = {
+  "Print, design & type": ["Print", "Design", "Type"],
+  "Art & craft": ["Art", "Craft"],
+  "Code & tools": ["Code", "Tools"],
+} satisfies Record<string, Circle[]>;
+type MeshScope = "all" | keyof typeof meshGroups;
 
 const PAGE_SIZE = 5;
 const STORAGE_KEY = "overprint:omotenashi:v1";
@@ -569,16 +575,10 @@ export function OmotenashiApp() {
   );
 
   const scopedMeshContacts = createMemo(() => {
-    const s = meshScope();
-    if (s === "studio")
-      return contacts().filter(
-        (c) => c.circle === "Print" || c.circle === "Design",
-      );
-    if (s === "makers")
-      return contacts().filter(
-        (c) => c.circle === "Art" || c.circle === "Tools",
-      );
-    return contacts();
+    const scope = meshScope();
+    if (scope === "all") return contacts();
+    const circles: readonly Circle[] = meshGroups[scope];
+    return contacts().filter((c) => circles.includes(c.circle));
   });
 
   const scopedNodeIds = createMemo(
@@ -636,9 +636,11 @@ export function OmotenashiApp() {
   });
 
   const meshScopeItems = createMemo(() => [
-    { id: "all" as MeshScope, label: "Full mesh (" + contacts().length + ")" },
-    { id: "studio" as MeshScope, label: "Print & design" },
-    { id: "makers" as MeshScope, label: "Art & tools" },
+    { id: "all" as const, label: "Full mesh (" + contacts().length + ")" },
+    ...Object.keys(meshGroups).map((label) => ({
+      id: label as keyof typeof meshGroups,
+      label,
+    })),
   ]);
 
   const commands = createMemo<Command[]>(() => [

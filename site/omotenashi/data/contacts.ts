@@ -1,4 +1,13 @@
-export type Circle = "Print" | "Design" | "Art" | "Tools";
+export const CIRCLES = [
+  "Print",
+  "Design",
+  "Art",
+  "Tools",
+  "Craft",
+  "Type",
+  "Code",
+] as const;
+export type Circle = (typeof CIRCLES)[number];
 
 export type MeetStatus = "Met in person" | "Online" | "Not met";
 
@@ -99,7 +108,7 @@ const entries: Entry[] = [
     "Vito Reed",
     "Type designer",
     "New York",
-    "Design",
+    "Type",
     "arch",
     "Streets of New York",
     "We walked ten blocks looking for a hand-painted sign.",
@@ -109,7 +118,7 @@ const entries: Entry[] = [
     "Emi Kato",
     "Ceramic artist",
     "Okayama",
-    "Art",
+    "Craft",
     "wave",
     "Kiln opening",
     "The crooked rim is a place to rest your thumb.",
@@ -189,7 +198,7 @@ const entries: Entry[] = [
     "Nao Kishi",
     "Paper maker",
     "Gifu",
-    "Print",
+    "Craft",
     "wave",
     "Paper forum",
     "Try the new mulberry stock.",
@@ -200,7 +209,7 @@ const entries: Entry[] = [
     "Jun Hayashi",
     "Designer",
     "Kobe",
-    "Design",
+    "Type",
     "arch",
     "Type forum",
     "Ask for the station alphabet.",
@@ -211,7 +220,7 @@ const entries: Entry[] = [
     "Leo West",
     "Developer",
     "London",
-    "Tools",
+    "Code",
     "lattice",
     "Studio chat",
     "Shared a grid overlay for folded sheets.",
@@ -282,7 +291,7 @@ const entries: Entry[] = [
     "Uma Park",
     "Developer",
     "Berlin",
-    "Tools",
+    "Code",
     "compass",
     "Studio directory",
     "Compare proofing tools.",
